@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -65,13 +64,13 @@
 
             <small class="text-secondary">MAIN MENU</small>
 
-            <a href="{{ route('dashboard') }}">Dashboard</a>
-            <a href="{{ route('students.index') }}">Students</a>
-            <a href="{{ route('organizations.index') }}">Organizations</a>
-            <a href="{{ route('events.index') }}">Events</a>
-            <a href="{{ route('registrations.index') }}">Registrations</a>
-            <a href="{{ route('attendance.index') }}">Attendance</a>
-            <a href="{{ route('reports.index') }}">Reports</a>
+            <a href="{{ secure_url('/') }}">Dashboard</a>
+            <a href="{{ secure_url('/students') }}">Students</a>
+            <a href="{{ secure_url('/organizations') }}">Organizations</a>
+            <a href="{{ secure_url('/events') }}">Events</a>
+            <a href="{{ secure_url('/registrations') }}">Registrations</a>
+            <a href="{{ secure_url('/attendance') }}">Attendance</a>
+            <a href="{{ secure_url('/reports') }}">Reports</a>
 
             <hr>
 
@@ -98,20 +97,16 @@
             <!-- Statistics -->
             <div class="row g-4 mb-4">
 
-                <!-- Total Students -->
                 <div class="col-md-3">
                     <div class="card stat-card p-3">
                         <h6 class="text-muted">Total Students</h6>
-
                         <h2 class="text-primary">
                             {{ $totalStudents ?? 0 }}
                         </h2>
-
                         <small>Registered students</small>
                     </div>
                 </div>
 
-                <!-- Organizations -->
                 <div class="col-md-3">
                     <div class="card stat-card p-3">
                         <h6 class="text-muted">Organizations</h6>
@@ -120,7 +115,6 @@
                     </div>
                 </div>
 
-                <!-- Total Events -->
                 <div class="col-md-3">
                     <div class="card stat-card p-3">
                         <h6 class="text-muted">Total Events</h6>
@@ -129,7 +123,6 @@
                     </div>
                 </div>
 
-                <!-- Attendance -->
                 <div class="col-md-3">
                     <div class="card stat-card p-3">
                         <h6 class="text-muted">Attendance</h6>
