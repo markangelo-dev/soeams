@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,13 +49,13 @@
             <small class="text-secondary">MAIN MENU</small>
 
             <nav class="nav flex-column">
-                <a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a>
-                <a class="nav-link active" href="{{ route('students.index') }}">Students</a>
-                <a class="nav-link" href="{{ route('organizations.index') }}">Organizations</a>
-                <a class="nav-link" href="{{ route('events.index') }}">Events</a>
-                <a class="nav-link" href="{{ route('registrations.index') }}">Registrations</a>
-                <a class="nav-link" href="{{ route('attendance.index') }}">Attendance</a>
-                <a class="nav-link" href="{{ route('reports.index') }}">Reports</a>
+                <a class="nav-link" href="{{ secure_url('/') }}">Dashboard</a>
+                <a class="nav-link active" href="{{ secure_url('/students') }}">Students</a>
+                <a class="nav-link" href="{{ secure_url('/organizations') }}">Organizations</a>
+                <a class="nav-link" href="{{ secure_url('/events') }}">Events</a>
+                <a class="nav-link" href="{{ secure_url('/registrations') }}">Registrations</a>
+                <a class="nav-link" href="{{ secure_url('/attendance') }}">Attendance</a>
+                <a class="nav-link" href="{{ secure_url('/reports') }}">Reports</a>
             </nav>
             <hr class="text-white">
         </div>
@@ -83,7 +84,7 @@
             <div class="card shadow-sm p-4 mb-4">
                 <h5 class="fw-bold mb-3">Add New Student</h5>
 
-                <form action="https://soeams-production.up.railway.app/students" method="POST">
+                <form action="{{ secure_url('/students') }}" method="POST">
                     @csrf
 
                     <div class="row g-3">
