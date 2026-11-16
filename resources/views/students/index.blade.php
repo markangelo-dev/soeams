@@ -1,7 +1,4 @@
 
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,10 +13,12 @@
             background: #f4f6f9;
             font-family: Arial, sans-serif;
         }
+
         .sidebar {
             background: #172b4d;
             min-height: 100vh;
         }
+
         .sidebar .nav-link {
             display: block;
             padding: 13px 15px;
@@ -27,12 +26,15 @@
             color: white !important;
             text-decoration: none;
         }
+
         .sidebar .nav-link:hover {
             background: #0d6efd;
         }
+
         .content {
             padding: 30px;
         }
+
         .card {
             border: none;
             border-radius: 12px;
@@ -50,14 +52,15 @@
             <small class="text-secondary">MAIN MENU</small>
 
             <nav class="nav flex-column">
-                <a class="nav-link" href="{{ secure_url('/') }}">Dashboard</a>
-                <a class="nav-link active" href="{{ secure_url('/students') }}">Students</a>
-                <a class="nav-link" href="{{ secure_url('/organizations') }}">Organizations</a>
-                <a class="nav-link" href="{{ secure_url('/events') }}">Events</a>
-                <a class="nav-link" href="{{ secure_url('/registrations') }}">Registrations</a>
-                <a class="nav-link" href="{{ secure_url('/attendance') }}">Attendance</a>
-                <a class="nav-link" href="{{ secure_url('/reports') }}">Reports</a>
+                <a class="nav-link" href="/">Dashboard</a>
+                <a class="nav-link active" href="/students">Students</a>
+                <a class="nav-link" href="/organizations">Organizations</a>
+                <a class="nav-link" href="/events">Events</a>
+                <a class="nav-link" href="/registrations">Registrations</a>
+                <a class="nav-link" href="/attendance">Attendance</a>
+                <a class="nav-link" href="/reports">Reports</a>
             </nav>
+
             <hr class="text-white">
         </div>
 
@@ -67,10 +70,14 @@
             <h2 class="fw-bold">Student Management</h2>
             <p class="text-muted">Manage student information and records.</p>
 
+            <!-- Success Message -->
             @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
             @endif
 
+            <!-- Error Messages -->
             @if($errors->any())
                 <div class="alert alert-danger">
                     <ul class="mb-0">
@@ -85,33 +92,64 @@
             <div class="card shadow-sm p-4 mb-4">
                 <h5 class="fw-bold mb-3">Add New Student</h5>
 
-                <form action="{{ secure_url('/students') }}" method="POST">
+                <form action="/students" method="POST">
                     @csrf
 
                     <div class="row g-3">
+
                         <div class="col-md-4">
                             <label class="form-label">Student ID</label>
-                            <input type="text" name="student_id" class="form-control" value="{{ old('student_id') }}" required>
+                            <input
+                                type="text"
+                                name="student_id"
+                                class="form-control"
+                                value="{{ old('student_id') }}"
+                                required
+                            >
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label">First Name</label>
-                            <input type="text" name="first_name" class="form-control" value="{{ old('first_name') }}" required>
+                            <input
+                                type="text"
+                                name="first_name"
+                                class="form-control"
+                                value="{{ old('first_name') }}"
+                                required
+                            >
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label">Last Name</label>
-                            <input type="text" name="last_name" class="form-control" value="{{ old('last_name') }}" required>
+                            <input
+                                type="text"
+                                name="last_name"
+                                class="form-control"
+                                value="{{ old('last_name') }}"
+                                required
+                            >
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label">Email</label>
-                            <input type="email" name="email" class="form-control" value="{{ old('email') }}" required>
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ old('email') }}"
+                                required
+                            >
                         </div>
 
                         <div class="col-md-4">
                             <label class="form-label">Course</label>
-                            <input type="text" name="course" class="form-control" value="{{ old('course') }}" required>
+                            <input
+                                type="text"
+                                name="course"
+                                class="form-control"
+                                value="{{ old('course') }}"
+                                required
+                            >
                         </div>
 
                         <div class="col-md-4">
@@ -127,11 +165,19 @@
 
                         <div class="col-md-4">
                             <label class="form-label">Phone Number</label>
-                            <input type="text" name="phone" class="form-control" value="{{ old('phone') }}">
+                            <input
+                                type="text"
+                                name="phone"
+                                class="form-control"
+                                value="{{ old('phone') }}"
+                            >
                         </div>
+
                     </div>
 
-                    <button type="submit" class="btn btn-primary mt-4">Add Student</button>
+                    <button type="submit" class="btn btn-primary mt-4">
+                        Add Student
+                    </button>
                 </form>
             </div>
 
@@ -141,6 +187,7 @@
 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
+
                         <thead class="table-primary">
                             <tr>
                                 <th>Student ID</th>
@@ -151,6 +198,7 @@
                                 <th>Phone</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             @forelse($students as $student)
                                 <tr>
@@ -169,13 +217,16 @@
                                 </tr>
                             @endforelse
                         </tbody>
+
                     </table>
                 </div>
             </div>
 
+            <!-- Footer -->
             <p class="text-center text-muted mt-4">
                 © 2026 SOEAMS - Student Management System
             </p>
+
         </div>
     </div>
 </div>
