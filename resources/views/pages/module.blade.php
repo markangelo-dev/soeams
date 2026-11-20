@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,52 +10,67 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
+
+    @include('partials.theme')
 </head>
 
-<body class="bg-light">
+<body>
 
 <div class="container-fluid">
     <div class="row">
 
-        <div class="col-md-2 bg-dark text-white min-vh-100 p-3">
-            <h4 class="mb-4">SOEAMS</h4>
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar text-white min-vh-100 p-3">
+            <h4 class="mb-4 fw-bold">SOEAMS</h4>
 
-            <a href="{{ route('dashboard') }}"
-               class="d-block text-white text-decoration-none p-3">
+            <small class="text-secondary">MAIN MENU</small>
+
+            <a href="{{ route('admin.dashboard') }}"
+               class="d-block text-decoration-none p-3">
                 Dashboard
             </a>
 
             <a href="{{ route('students.index') }}"
-               class="d-block text-white text-decoration-none p-3">
+               class="d-block text-decoration-none p-3">
                 Students
             </a>
 
             <a href="{{ route('organizations.index') }}"
-               class="d-block text-white text-decoration-none p-3">
+               class="d-block text-decoration-none p-3">
                 Organizations
             </a>
 
             <a href="{{ route('events.index') }}"
-               class="d-block text-white text-decoration-none p-3">
+               class="d-block text-decoration-none p-3">
                 Events
             </a>
 
             <a href="{{ route('registrations.index') }}"
-               class="d-block text-white text-decoration-none p-3">
+               class="d-block text-decoration-none p-3">
                 Registrations
             </a>
 
             <a href="{{ route('attendance.index') }}"
-               class="d-block text-white text-decoration-none p-3">
+               class="d-block text-decoration-none p-3 {{ $title === 'Attendance Management' ? 'active' : '' }}">
                 Attendance
             </a>
 
             <a href="{{ route('reports.index') }}"
-               class="d-block text-white text-decoration-none p-3">
+               class="d-block text-decoration-none p-3 {{ $title === 'Reports' ? 'active' : '' }}">
                 Reports
             </a>
+
+            <hr>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button class="btn btn-outline-light w-100" type="submit">
+                    Logout
+                </button>
+            </form>
         </div>
 
+        <!-- Main Content -->
         <div class="col-md-10 p-4">
 
             <h2 class="fw-bold">{{ $title }}</h2>
@@ -64,7 +80,7 @@
                 Event and Attendance Management System.
             </p>
 
-            <div class="card border-0 shadow-sm p-4 mt-4">
+            <div class="card border-0 p-4 mt-4">
                 <h5>{{ $title }}</h5>
 
                 <p class="text-muted mb-0">
@@ -78,5 +94,8 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
+

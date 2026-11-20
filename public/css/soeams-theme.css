@@ -1,0 +1,185 @@
+
+/* =====================================
+   SOEAMS OFFICIAL DARK GLASS THEME
+===================================== */
+
+:root {
+    --soeams-bg: #071525;
+    --soeams-sidebar: rgba(3, 17, 29, .96);
+    --soeams-panel: rgba(255, 255, 255, .065);
+    --soeams-border: rgba(0, 210, 235, .38);
+    --soeams-cyan: #00d9ef;
+    --soeams-text: #e7f5ff;
+    --soeams-muted: #a4bacb;
+}
+
+/* GLOBAL BACKGROUND */
+body {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 210, 235, .07), transparent 35%),
+        linear-gradient(135deg, #071525, #0b1b2d) !important;
+    color: var(--soeams-text) !important;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: var(--soeams-sidebar) !important;
+    border-right: 1px solid var(--soeams-border) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.sidebar a {
+    display: block;
+    color: var(--soeams-text) !important;
+    text-decoration: none !important;
+    padding: 13px 18px;
+    margin-bottom: 9px;
+    border: 1px solid var(--soeams-border);
+    border-radius: 14px;
+    background: rgba(255,255,255,.035);
+    transition: .3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(0, 210, 235, .12) !important;
+    border-color: var(--soeams-cyan) !important;
+    box-shadow: 0 0 12px rgba(0, 210, 235, .18);
+    color: white !important;
+}
+
+/* NAVBAR */
+.navbar {
+    background: rgba(3, 17, 29, .88) !important;
+    border-bottom: 1px solid var(--soeams-border);
+    backdrop-filter: blur(18px);
+}
+
+.navbar-brand {
+    color: white !important;
+}
+
+/* GLASS CARDS */
+.card,
+.stat-card,
+.glass-panel {
+    background: var(--soeams-panel) !important;
+    color: var(--soeams-text) !important;
+    border: 1px solid var(--soeams-border) !important;
+    border-radius: 15px !important;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+/* TEXT */
+h1, h2, h3, h4, h5, h6,
+label, strong {
+    color: #f2faff;
+}
+
+p, small, .text-muted {
+    color: var(--soeams-muted) !important;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: rgba(0, 170, 205, .18) !important;
+    color: #8cefff !important;
+    border: 1px solid var(--soeams-cyan) !important;
+}
+
+.btn-primary:hover {
+    background: rgba(0, 210, 235, .3) !important;
+    box-shadow: 0 0 12px rgba(0, 210, 235, .3);
+}
+
+.btn-outline-light {
+    border-color: var(--soeams-cyan) !important;
+    color: white !important;
+}
+
+/* FORM INPUTS */
+.form-control,
+.form-select {
+    background: rgba(3, 17, 29, .65) !important;
+    color: white !important;
+    border: 1px solid var(--soeams-border) !important;
+    border-radius: 9px;
+}
+
+.form-control::placeholder {
+    color: #91aabd !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--soeams-cyan) !important;
+    box-shadow: 0 0 0 .2rem rgba(0, 210, 235, .12) !important;
+}
+
+.form-select option {
+    background: #0b1b2d;
+    color: white;
+}
+
+/* TABLES */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--soeams-text);
+    --bs-table-border-color: rgba(0, 210, 235, .16);
+    --bs-table-hover-bg: rgba(0, 210, 235, .07);
+    --bs-table-hover-color: white;
+}
+
+.table thead th {
+    background: rgba(0, 210, 235, .09) !important;
+    color: #6feaff !important;
+    border-color: var(--soeams-border) !important;
+}
+
+.table td {
+    background: transparent !important;
+    color: var(--soeams-text) !important;
+}
+
+/* MODALS */
+.modal-content {
+    background: #102338 !important;
+    color: white !important;
+    border: 1px solid var(--soeams-border) !important;
+    border-radius: 15px;
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--soeams-border) !important;
+}
+
+/* DROPDOWNS */
+.dropdown-menu {
+    background: #102338 !important;
+    border: 1px solid var(--soeams-border);
+}
+
+.dropdown-item {
+    color: white !important;
+}
+
+.dropdown-item:hover {
+    background: rgba(0, 210, 235, .15) !important;
+}
+
+/* DIVIDERS */
+hr {
+    border-color: var(--soeams-border) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767px) {
+    .sidebar {
+        min-height: auto !important;
+    }
+}
