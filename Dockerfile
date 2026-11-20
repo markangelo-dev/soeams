@@ -43,8 +43,10 @@ COPY . .
 # Copy compiled Vite assets
 COPY --from=frontend /app/public/build ./public/build
 
+# Install Laravel dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
+# Set Laravel permissions
 RUN mkdir -p storage/framework/cache \
     storage/framework/sessions \
     storage/framework/views \
@@ -54,4 +56,6 @@ RUN mkdir -p storage/framework/cache \
 
 EXPOSE 80
 
-CMD ["apache2-foreground"]
+# Runtime Apache MPM diagnostics
+CMD ["sh", "-c", "echo '=== Runtime MPM files ==='; ls -la /etc/apache2/mods-enabled/mpm_*; echo '=== Runtime loaded MPM ==='; apache2ctl -M 2>&1 | grep mpm; exec apache2-foreground"]
+
