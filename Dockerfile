@@ -22,6 +22,9 @@ RUN apt-get update && apt-get install -y \
     && rm -f /etc/apache2/mods-enabled/mpm_*.load \
               /etc/apache2/mods-enabled/mpm_*.conf \
     && a2enmod mpm_prefork rewrite \
+    && echo "Checking enabled Apache MPM modules..." \
+    && ls -la /etc/apache2/mods-enabled/mpm_* \
+    && apache2ctl -M | grep mpm \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -52,6 +55,3 @@ RUN mkdir -p storage/framework/cache \
 EXPOSE 80
 
 CMD ["apache2-foreground"]
-
-
-
