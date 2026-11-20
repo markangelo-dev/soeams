@@ -1,5 +1,4 @@
 
-
 # Stage 1: Build frontend assets
 FROM node:24-alpine AS frontend
 
@@ -17,8 +16,9 @@ FROM php:8.4-apache
 
 RUN apt-get update && apt-get install -y \
     git unzip zip libzip-dev libpng-dev libonig-dev \
-    libxml2-dev libicu-dev \
-    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath intl zip \
+    libxml2-dev libicu-dev libjpeg-dev libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath intl zip gd \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
@@ -50,3 +50,4 @@ RUN mkdir -p storage/framework/cache \
 EXPOSE 80
 
 CMD ["apache2-foreground"]
+
