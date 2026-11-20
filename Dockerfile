@@ -1,4 +1,5 @@
 
+
 # Stage 1: Build frontend assets
 FROM node:24-alpine AS frontend
 
@@ -19,7 +20,8 @@ RUN apt-get update && apt-get install -y \
     libxml2-dev libicu-dev libjpeg-dev libfreetype6-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath intl zip gd \
-    && a2enmod rewrite \
+    && (a2dismod mpm_event mpm_worker || true) \
+    && a2enmod mpm_prefork rewrite \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -50,4 +52,5 @@ RUN mkdir -p storage/framework/cache \
 EXPOSE 80
 
 CMD ["apache2-foreground"]
+
 
