@@ -140,29 +140,25 @@ class EventController extends Controller
             ->with('success', 'Event cancelled successfully!');
     }
 
+    // Delete event
+    public function destroy(Event $event)
+    {
+        $hasReports = \DB::table('reports')
+            ->where('event_id', $event->id)
+            ->exists();
 
-// Delete event
-public function destroy(Event $event)
-{
-    $hasReports = \DB::table('reports')
-        ->where('event_id', $event->id)
-        ->exists();
+        $hasAttendance = \DB::table('attendances')
+            ->where('event_id', $event->id)
+            ->exists();
 
-    $hasAttendance = \DB::table('attendances')
-        ->where('event_id', $event->id)
-        ->exists();
+        if ($hasReports || $hasAttendance) {
+            return redirect()->route('events.index')
+                ->with('error', 'Cannot delete this event because it has existing reports or attendance records.');
+        }
 
-    if ($hasReports || $hasAttendance) {
+        $event->delete();
+
         return redirect()->route('events.index')
-            ->with('error', 'Cannot delete this event because it has existing reports or attendance records.');
+            ->with('success', 'Event deleted successfully!');
     }
-
-    $event->delete();
-
-    return redirect()->route('events.index')
-        ->with('success', 'Event deleted successfully!');
 }
-
-
-
-
